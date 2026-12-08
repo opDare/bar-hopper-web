@@ -90,7 +90,7 @@ const BARS = [
         openingHours: "Mon–Fri 16:00–01:00 · Sat 14:00–01:00 · Sun 14:00–00:00",
         phone: "",
         url: "https://www.thepontiac.com/",
-        img: "https://images.unsplash.com/photo-1470337458703-46ad1756a187?auto=format&fit=crop&w=1200&q=80",
+        img: "medias/bars/the-pontiac.webp",
         desc: "A small walk-in only bar on Old Bailey Street with exposed brick walls and mismatched stools. Cocktails are all priced under HK$115, and the staff are happy to make off-menu drinks based on your preferences."
     },
     {
@@ -106,7 +106,7 @@ const BARS = [
         openingHours: "Mon–Sun 12:00 – late",
         phone: "+852 2825 4001",
         url: "https://www.mandarinoriental.com/zh-hk/hong-kong/victoria-harbour/dine/the-aubrey",
-        img: "https://images.unsplash.com/photo-1514933651103-005eec06c04b?auto=format&fit=crop&w=1200&q=80",
+        img: "medias/bars/the-aubrey.webp",
         desc: "A Japanese izakaya-style bar on the 25th floor of the Mandarin Oriental, with harbour views. Features an omakase cocktail bar and an extensive collection of Japanese gin, whisky, and awamori."
     },
     {
@@ -122,7 +122,7 @@ const BARS = [
         openingHours: "Mon–Sat 18:00 – 02:00 · Sun closed",
         phone: "+852 6216 2994",
         url: "https://www.bar-sepia.com/",
-        img: "https://images.unsplash.com/photo-1572116469696-31de0f17cc34?auto=format&fit=crop&w=1200&q=80",
+        img: "medias/bars/bar-sepia.webp",
         desc: "A listening bar focused on music and quiet conversation, with a strict 'speak softly' policy and a maximum group size of four. Serves Japanese sake and cocktails, with a 2-hour seating time per booking (can stay longer if no subsequent reservation)."
     },
     {
@@ -138,7 +138,7 @@ const BARS = [
         openingHours: "Tue–Sun 18:00 – late · Mon closed (walk-in only)",
         phone: "+852 2813 5787",
         url: "https://coa.com.hk/",
-        img: "https://images.unsplash.com/photo-1514362545857-3bc16c4c7d1b?auto=format&fit=crop&w=1200&q=80",
+        img: "medias/bars/coa.webp",
         desc: "A shrine to agave spirits, with a 41-page tequila and mezcal menu. No reservations, queue up before opening, and the bar offers a street session menu so you can drink while waiting."
     }
 ];
