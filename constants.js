@@ -4,9 +4,12 @@
  * Facts only: no ratings, no reviews, no "best of" lists.
  * To add a bar, copy one object and change the values.
  *
- * img      : photo of the bar interior. Replace with "./medias/<file>.webp".
- * mapImg   : screenshot of the Google Maps pin. Replace with "./medias/<file>.webp".
- *            If omitted, ./medias/map-placeholder.webp is used.
+ * img      : photo of the bar interior, e.g. "medias/bars/pistol-cocktail.webp".
+ * mapImg   : screenshot of the Google Maps pin, e.g. "medias/maps/pistol-map.webp".
+ *            If omitted, medias/map-placeholder.webp is used.
+ *
+ * Files live in medias/bars/ and medias/maps/. Keep names lower-case, with
+ * hyphens instead of spaces — GitHub Pages is case sensitive.
  */
 
 const BARS = [
@@ -23,7 +26,7 @@ const BARS = [
         openingHours: "Daily 18:00 – late",
         phone: "+852 4485 6048",
         url: "https://instagram.com/pistol.lounge",
-        img: "https://images.unsplash.com/photo-1536935338788-846bb9981813?auto=format&fit=crop&w=1200&q=80",
+        img: "medias/bars/pistol-cocktail.webp",
         desc: "An intimate cocktail lounge on the ninth floor, with counter seating that puts the bartenders in full view. Late hours, low light, and a short list of stirred-down classics."
     },
     {
@@ -39,7 +42,7 @@ const BARS = [
         openingHours: "Mon 12:00 – 21:00 · Tue–Thu 15:00 – 24:00 · Fri–Sun 17:00 – 02:00",
         phone: "",
         url: "",
-        img: "https://images.unsplash.com/photo-1527281400683-1aae777175f8?auto=format&fit=crop&w=1200&q=80",
+        img: "medias/bars/inshi.webp",
         desc: "A Showa-retro whisky bar tucked into Lan Kwai Fong, built around a long Japanese whisky shelf. The house challenge: work through the list and your name goes on the wall."
     },
     {
@@ -55,7 +58,7 @@ const BARS = [
         openingHours: "Mon–Thu 17:00 – 00:00 · Fri–Sat 17:00 – 02:00 · Sun closed",
         phone: "+852 3706 5716",
         url: "https://bardeluxehk.com",
-        img: "https://images.unsplash.com/photo-1527281400683-1aae777175f8?auto=format&fit=crop&w=1200&q=80",
+        img: "medias/bars/bar-de-luxe.webp",
         desc: "A Ginza-style room with counter and sofa seating, run in the quiet, precise manner of a Tokyo hotel bar. Small room, so book ahead on weekends."
     },
     {
@@ -71,7 +74,7 @@ const BARS = [
         openingHours: "Mon–Sun 14:00 – 02:00",
         phone: "+852 9082 2556",
         url: "",
-        img: "https://images.unsplash.com/photo-1572116469696-31de0f17cc34?auto=format&fit=crop&w=1200&q=80",
+        img: "medias/bars/serendipity.webp",
         desc: "A bar and restaurant on Staunton Street with bookshelf-lined seating and a long service window, running from afternoon until two in the morning."
     }
 ];
