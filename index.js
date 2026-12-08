@@ -1,74 +1,117 @@
-const Elements = {
-    searchInput: document.getElementById("searchInput"),
+/* Bar Hopper — home page logic: search + card rendering */
+
+const els = {
+    input: document.getElementById("searchInput"),
+    clear: document.getElementById("clearSearch"),
     cards: document.getElementById("restaurantCards"),
-    emptyState: document.getElementById("emptyState")
-}
+    empty: document.getElementById("emptyState"),
+    emptyQuery: document.getElementById("emptyQuery"),
+    count: document.getElementById("resultCount"),
+    reset: document.getElementById("resetSearch"),
+    chips: document.getElementById("chips"),
+    form: document.getElementById("searchForm")
+};
 
-function priceStr(i) {
-    return {
-        price: `HKD$${i}`,
-        label: `$$` // tmp
-    }
-}
+const money = (n) => "HKD " + Number(n).toLocaleString("en-US");
 
-/**
- * 
- * @param {typeof barType} b
- */
+/** Everything a visitor might type in, lower-cased once per bar. */
+const SEARCH_INDEX = BARS.map((b) => ({
+    bar: b,
+    text: [b.name, b.theme, b.district, b.address, b.openingHours]
+        .join(" ")
+        .toLowerCase()
+}));
+
 function cardHTML(b) {
-    return /**html */`
-    <article class="card" data-id="${b.id}" tabindex="0" role="button">
-        <a href="./barDetails.html?id=${b.id}" class="card-link">
+    return `
+    <article class="card">
+        <a class="card-link" href="./barDetails.html?id=${b.id}">
             <div class="card-media">
-                <img class="card-img" src="${b.imgUrl}" alt="${b.name}">
-                <span class="price-badge">Avg. HKD $${b.avgSpend}</span>
+                <img class="card-img" src="${b.img}" alt="${b.name} — interior" loading="lazy" decoding="async">
+                <span class="price-badge">Avg. ${money(b.avgSpend)}</span>
             </div>
             <div class="card-body">
                 <h3 class="card-title">${b.name}</h3>
                 <p class="card-sub">${b.theme} · ${b.district}</p>
-                
-                <p class="card-desc">${b.desc}</p>
-                <div class="card-tags">
-                    <span class="tag">Min: $${b.minimumCharge}</span>
-                    <span class="tag">${b.openingHours}</span>
-                </div>
+
+                <ul class="card-facts">
+                    <li><span class="k">Min. charge</span><span class="v">${money(b.minimumCharge)}</span></li>
+                    <li><span class="k">Hours</span><span class="v">${b.openingHours}</span></li>
+                </ul>
+
+                <span class="card-cta">View details <span aria-hidden="true">→</span></span>
             </div>
         </a>
-    </article>
-    `;
+    </article>`;
 }
 
-function renderBars(bars) {
-    if (bars.length === 0) {
-        Elements.cards.innerHTML = "";
-        Elements.emptyState.hidden = false;
-    } else {
-        Elements.emptyState.hidden = true;
-        Elements.cards.innerHTML = bars.map(b => cardHTML(b)).join('');
+function render(list, query) {
+    if (!list.length) {
+        els.cards.innerHTML = "";
+        els.empty.hidden = false;
+        els.emptyQuery.textContent = query;
+        els.count.textContent = "No results";
+        return;
     }
+
+    els.empty.hidden = true;
+    els.cards.innerHTML = list.map(cardHTML).join("");
+
+    const total = BARS.length;
+    els.count.textContent =
+        list.length === total
+            ? `${total} bars · facts only`
+            : `${list.length} of ${total} bars`;
 }
 
-Elements.searchInput.addEventListener("input", (e) => {
-    const query = e.target.value.toLowerCase().trim();
+function applySearch(raw) {
+    const query = raw.trim().toLowerCase();
 
-    const filteredBars = BARS.filter(b =>
-        b.name.toLowerCase().includes(query) ||
-        b.theme.toLowerCase().includes(query) ||
-        b.district.toLowerCase().includes(query)
-    )
+    if (!query) {
+        render(BARS, "");
+        return;
+    }
 
-    renderBars(filteredBars);
-})
+    const results = SEARCH_INDEX.filter((entry) => entry.text.includes(query)).map((e) => e.bar);
+    render(results, raw.trim());
+}
 
-const clearBtn = document.getElementById("clearSearch");
-Elements.searchInput.addEventListener("input", () => {
-    clearBtn.hidden = Elements.searchInput.value === "";
-})
+/* ---------- events ---------- */
 
-clearBtn.addEventListener("click", () => {
-    Elements.searchInput.value = "";
-    clearBtn.hidden = true;
-    renderBars(BARS);
-})
+els.input.addEventListener("input", () => {
+    els.clear.hidden = els.input.value === "";
+    applySearch(els.input.value);
+});
 
-renderBars(BARS);
+els.clear.addEventListener("click", () => {
+    els.input.value = "";
+    els.clear.hidden = true;
+    els.input.focus();
+    applySearch("");
+});
+
+els.reset.addEventListener("click", () => {
+    els.input.value = "";
+    els.clear.hidden = true;
+    applySearch("");
+    els.input.focus();
+});
+
+els.chips.addEventListener("click", (event) => {
+    const chip = event.target.closest(".chip");
+    if (!chip) return;
+
+    els.input.value = chip.dataset.q;
+    els.clear.hidden = false;
+    applySearch(chip.dataset.q);
+    document.getElementById("bars").scrollIntoView({ behavior: "smooth", block: "start" });
+});
+
+els.form.addEventListener("submit", (event) => {
+    event.preventDefault();
+    document.getElementById("bars").scrollIntoView({ behavior: "smooth", block: "start" });
+});
+
+/* ---------- boot ---------- */
+
+applySearch("");

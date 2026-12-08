@@ -3,24 +3,73 @@
 
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Bar Details | Bar Hopper</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Bar details · Bar Hopper</title>
+    <meta name="description"
+        content="Facts about a bar in Central, Hong Kong: address, average spend, minimum charge, opening hours and theme.">
+    <link rel="icon" href="./medias/favicon.svg" type="image/svg+xml">
+    <link rel="preconnect" href="https://images.unsplash.com">
     <link rel="stylesheet" href="./style.css" />
 </head>
 
 <body>
-    <header class="header">
+    <a class="skip-link" href="#detail">Skip to details</a>
+
+    <header class="site-header">
         <div class="container header-inner">
-            <a href="index.html" class="logo" style="text-decoration: none; color: var(--text);">Bar Hopper</a>
+            <a class="brand" href="./index.html">
+                <span class="brand-mark" aria-hidden="true">
+                    <svg viewBox="0 0 48 48" fill="none">
+                        <path d="M9 11h30L24 29 9 11Z" stroke="currentColor" stroke-width="2.4"
+                            stroke-linejoin="round" />
+                        <path d="M24 29v9" stroke="currentColor" stroke-width="2.4"
+                            stroke-linecap="round" />
+                        <path d="M16.5 39.5h15" stroke="currentColor" stroke-width="2.4"
+                            stroke-linecap="round" />
+                        <circle cx="31.5" cy="16.5" r="2.1" fill="currentColor" />
+                    </svg>
+                </span>
+                <span class="brand-name">Bar Hopper</span>
+            </a>
+
+            <nav class="site-nav" aria-label="Main">
+                <a href="./index.html#bars">Bars</a>
+                <a href="./index.html#gallery">Gallery</a>
+                <a href="./index.html#about">About</a>
+            </nav>
         </div>
     </header>
 
-    <main class="container details-container" id="detailsContent">
+    <main class="container detail" id="detail">
+        <a class="back-link" href="./index.html">← All bars</a>
+        <div id="detailContent"></div>
     </main>
+
+    <footer class="site-footer">
+        <div class="container footer-inner">
+            <div class="footer-brand">
+                <span class="brand-mark" aria-hidden="true">
+                    <svg viewBox="0 0 48 48" fill="none">
+                        <path d="M9 11h30L24 29 9 11Z" stroke="currentColor" stroke-width="2.4"
+                            stroke-linejoin="round" />
+                        <path d="M24 29v9" stroke="currentColor" stroke-width="2.4"
+                            stroke-linecap="round" />
+                        <path d="M16.5 39.5h15" stroke="currentColor" stroke-width="2.4"
+                            stroke-linecap="round" />
+                        <circle cx="31.5" cy="16.5" r="2.1" fill="currentColor" />
+                    </svg>
+                </span>
+                <div>
+                    <p class="footer-title">Bar Hopper</p>
+                    <p class="footer-sub">A free page of checked facts for a better night out.</p>
+                </div>
+            </div>
+            <p class="footer-meta">No reviews · No ratings · No ads</p>
+        </div>
+    </footer>
 
     <script src="constants.js"></script>
     <script src="barDetails.js"></script>
-    </script>
 </body>
 
 </html>
