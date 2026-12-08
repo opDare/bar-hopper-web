@@ -18,7 +18,7 @@ click *Go Live*.
 
 | File | What it does |
 |---|---|
-| `index.html` | Home: icon + name, centred search bar, reference pictures, bar cards |
+| `index.html` | Home: icon + name, centred search bar, "before you go" guide, bar cards |
 | `barDetails.html?id=N` | One bar: address, spend, minimum charge, hours, theme, map link |
 | `constants.js` | **All bar data lives here** — this is the file you edit most |
 | `style.css` | All styling |
@@ -56,7 +56,7 @@ Every image is just an `<img>` with a path — swap the file, keep the name:
 
 - Bar photos → `medias/bars/`
 - Map screenshots → `medias/maps/`
-- Hero / gallery photos → `index.html`, the `.gallery-grid` section
+- Page text (hero, guide, about) → edit `index.html` directly
 
 `medias/map-placeholder.webp` is a stand-in you can replace with a real screenshot of the
 Google Maps pin. The Unsplash links in `constants.js` are placeholders too — replace them
