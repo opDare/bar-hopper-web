@@ -3,58 +3,201 @@
 
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Bar Hopper</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Bar Hopper — Facts for your next bar in Central, Hong Kong</title>
+    <meta name="description"
+        content="Bar Hopper is a factual guide to bars in Central, Hong Kong. Location, average spend, minimum charge, opening hours and theme. No reviews, no ratings, no ads.">
+    <link rel="icon" href="./medias/favicon.svg" type="image/svg+xml">
+    <link rel="preconnect" href="https://images.unsplash.com">
     <link rel="stylesheet" href="./style.css" />
 </head>
 
 <body>
-    <header class="header">
-        <div class="container header-inner">
-            <div class="logo">Bar Hopper</div>
+    <a class="skip-link" href="#bars">Skip to bars</a>
 
-            <form class="search" id="searchForm" role="search">
-                <input id="searchInput" type="search" placeholder="Search..." autocomplete="off" />
-                <button type="button" id="clearSearch" class="clear-btn" hidden>✕</button>
-            </form>
+    <header class="site-header">
+        <div class="container header-inner">
+            <a class="brand" href="./index.html">
+                <span class="brand-mark" aria-hidden="true">
+                    <svg viewBox="0 0 48 48" fill="none">
+                        <path d="M9 11h30L24 29 9 11Z" stroke="currentColor" stroke-width="2.4"
+                            stroke-linejoin="round" />
+                        <path d="M24 29v9" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" />
+                        <path d="M16.5 39.5h15" stroke="currentColor" stroke-width="2.4"
+                            stroke-linecap="round" />
+                        <circle cx="31.5" cy="16.5" r="2.1" fill="currentColor" />
+                    </svg>
+                </span>
+                <span class="brand-name">Bar Hopper</span>
+            </a>
+
+            <nav class="site-nav" aria-label="Main">
+                <a href="#bars">Bars</a>
+                <a href="#gallery">Gallery</a>
+                <a href="#about">About</a>
+            </nav>
         </div>
     </header>
 
-    <main class="container layout">
-        <div class="cards" id="restaurantCards">
-            <article class="card" data-id="1" tabindex="0" role="button"> <!--tmp card-->
-                <a href="./barDetails.html?id=1" class="card-link">
-                    <div class="card-media">
-                        <img class="card-img" src="./medias/placeholder.webp">
-                        <span class="price-badge">$$</span>
-                    </div>
-                    <div class="card-body">
-                        <h3 class="card-title">Bar 1</h3>
-                        <p class="card-sub">Cocktail · Central</p>
-                        <div class="card-rating">
-                            <span class="stars" aria-label="4.5">
-                                <span aria-hidden="true">★★★★★</span>
-                                <span class="stars-fill" style="width:90%" aria-hidden="true">★★★★★</span>
-                            </span>
-                            <span class="score">4.5</span>
-                            <span class="reviews">(123)</span>
-                        </div>
-                        <p class="card-desc">This is Bar 1 abc fff eee.cccccc</p>
-                        <div class="card-tags">
-                            <span class="tag">nice</span>
-                            <span class="tag">good</span>
-                            <span class="tag">aaa</span>
-                        </div>
-                    </div>
-                </a>
-            </article>
-        </div>
+    <main>
+        <!-- ============ HERO: icon + name + centred search ============ -->
+        <section class="hero">
+            <div class="container hero-inner">
+                <p class="hero-kicker">Central · Hong Kong</p>
 
-        <p class="empty" id="emptyState" hidden>
-            no restaurant found
-        </p>
+                <span class="hero-mark" aria-hidden="true">
+                    <svg viewBox="0 0 48 48" fill="none">
+                        <path d="M9 11h30L24 29 9 11Z" stroke="currentColor" stroke-width="2"
+                            stroke-linejoin="round" />
+                        <path d="M24 29v9" stroke="currentColor" stroke-width="2" stroke-linecap="round" />
+                        <path d="M16.5 39.5h15" stroke="currentColor" stroke-width="2" stroke-linecap="round" />
+                        <circle cx="31.5" cy="16.5" r="2.1" fill="currentColor" />
+                    </svg>
+                </span>
+
+                <h1>Bar Hopper</h1>
+                <p class="hero-sub">
+                    Facts, not opinions. Location, average spend, minimum charge, opening hours and
+                    theme — everything you need to choose the next stop.
+                </p>
+
+                <form class="search" id="searchForm" role="search">
+                    <svg class="search-icon" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                        <circle cx="11" cy="11" r="6.5" stroke="currentColor" stroke-width="2" />
+                        <path d="m16 16 4.5 4.5" stroke="currentColor" stroke-width="2"
+                            stroke-linecap="round" />
+                    </svg>
+                    <input id="searchInput" type="search" placeholder="Search a bar, a theme, a street…"
+                        autocomplete="off" aria-label="Search bars" />
+                    <button type="button" id="clearSearch" class="clear-btn" hidden
+                        aria-label="Clear search">✕</button>
+                </form>
+
+                <div class="chips" id="chips" aria-label="Quick filters">
+                    <span class="chips-label">Try</span>
+                    <button type="button" class="chip" data-q="Central">Central</button>
+                    <button type="button" class="chip" data-q="Cocktail">Cocktail</button>
+                    <button type="button" class="chip" data-q="Whisky">Whisky</button>
+                    <button type="button" class="chip" data-q="Lounge">Lounge</button>
+                </div>
+            </div>
+        </section>
+
+        <!-- ============ REFERENCE PICTURES ============ -->
+        <section class="gallery" id="gallery" aria-labelledby="gallery-title">
+            <div class="container">
+                <div class="section-head">
+                    <div>
+                        <p class="eyebrow">Reference pictures</p>
+                        <h2 id="gallery-title">Scenes from a night out</h2>
+                    </div>
+                    <p class="section-note">
+                        Swap these for your own photos in <code>medias/</code>.
+                    </p>
+                </div>
+
+                <div class="gallery-grid">
+                    <figure class="shot">
+                        <img src="https://images.unsplash.com/photo-1536935338788-846bb9981813?auto=format&amp;fit=crop&amp;w=900&amp;q=80"
+                            alt="Cocktail bar interior" width="900" height="1125" loading="lazy"
+                            decoding="async">
+                        <figcaption><span>Counter seating</span><span>Central</span></figcaption>
+                    </figure>
+                    <figure class="shot">
+                        <img src="https://images.unsplash.com/photo-1527281400683-1aae777175f8?auto=format&amp;fit=crop&amp;w=900&amp;q=80"
+                            alt="Bartender preparing a drink" width="900" height="1125" loading="lazy"
+                            decoding="async">
+                        <figcaption><span>Behind the bar</span><span>Lan Kwai Fong</span></figcaption>
+                    </figure>
+                    <figure class="shot">
+                        <img src="https://images.unsplash.com/photo-1572116469696-31de0f17cc34?auto=format&amp;fit=crop&amp;w=900&amp;q=80"
+                            alt="Warmly lit bar with bookshelves" width="900" height="1125" loading="lazy"
+                            decoding="async">
+                        <figcaption><span>Late-hour lighting</span><span>SoHo</span></figcaption>
+                    </figure>
+                </div>
+            </div>
+        </section>
+
+        <!-- ============ BAR LIST ============ -->
+        <section class="bars" id="bars" aria-labelledby="bars-title">
+            <div class="container">
+                <div class="section-head">
+                    <div>
+                        <p class="eyebrow">The list</p>
+                        <h2 id="bars-title">Bars in Central</h2>
+                    </div>
+                    <p class="section-note" id="resultCount" aria-live="polite"></p>
+                </div>
+
+                <div class="cards" id="restaurantCards"></div>
+
+                <div class="empty" id="emptyState" hidden>
+                    <p class="empty-title">No bar matches “<span id="emptyQuery"></span>”</p>
+                    <p class="empty-sub">Try a theme, a street, or just clear the search.</p>
+                    <button type="button" class="btn-ghost" id="resetSearch">Clear search</button>
+                </div>
+            </div>
+        </section>
+
+        <!-- ============ ABOUT ============ -->
+        <section class="about" id="about" aria-labelledby="about-title">
+            <div class="container about-inner">
+                <div class="about-copy">
+                    <p class="eyebrow">Why</p>
+                    <h2 id="about-title">A page of facts, not a review site</h2>
+                    <p>
+                        Bar Hopper does not rate, review or sell you anything. It does not decide for you —
+                        it hands you the facts and lets you decide. Everything here can be checked:
+                        prices, minimum charge, hours and theme, verified in person.
+                    </p>
+                    <p>
+                        We start with one dense cluster, Central, so that a small team can walk in and
+                        confirm every row. No advertising, no sponsored placement, no hidden bar.
+                    </p>
+                </div>
+
+                <ul class="about-points">
+                    <li>
+                        <strong>Location</strong>
+                        <span>Street address, floor, and a Google Maps link.</span>
+                    </li>
+                    <li>
+                        <strong>Spend</strong>
+                        <span>Average spend and minimum charge, in HKD.</span>
+                    </li>
+                    <li>
+                        <strong>Hours &amp; theme</strong>
+                        <span>Opening hours and what the place actually is.</span>
+                    </li>
+                </ul>
+            </div>
+        </section>
     </main>
-    
+
+    <footer class="site-footer">
+        <div class="container footer-inner">
+            <div class="footer-brand">
+                <span class="brand-mark" aria-hidden="true">
+                    <svg viewBox="0 0 48 48" fill="none">
+                        <path d="M9 11h30L24 29 9 11Z" stroke="currentColor" stroke-width="2.4"
+                            stroke-linejoin="round" />
+                        <path d="M24 29v9" stroke="currentColor" stroke-width="2.4"
+                            stroke-linecap="round" />
+                        <path d="M16.5 39.5h15" stroke="currentColor" stroke-width="2.4"
+                            stroke-linecap="round" />
+                        <circle cx="31.5" cy="16.5" r="2.1" fill="currentColor" />
+                    </svg>
+                </span>
+                <div>
+                    <p class="footer-title">Bar Hopper</p>
+                    <p class="footer-sub">A free page of checked facts for a better night out.</p>
+                </div>
+            </div>
+            <p class="footer-meta">No reviews · No ratings · No ads</p>
+        </div>
+    </footer>
+
     <script src="constants.js"></script>
     <script src="index.js"></script>
 </body>
